@@ -100,8 +100,9 @@ Check `pnpm-workspace.yaml` afterwards: every entry must be an exact version.
 ```bash
 vp run -r build      # generates routeTree.gen.ts / next-env.d.ts
 vp check --fix
+vp run -r e2e:install   # browser-mode unit tests in `ready` need Chromium too
 vp run ready
-vp run -r e2e:install && vp run -r e2e
+vp run -r e2e
 ```
 
 ## 7. Shared packages
