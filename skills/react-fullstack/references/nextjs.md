@@ -84,6 +84,7 @@ export const getProduct = async (id: string) => {
 
 - Request APIs (`cookies()`, `headers()`, `searchParams`, `connection()`) make a component dynamic → wrap it in `<Suspense fallback={…}>`. Use `await connection()` to mark per-request data that doesn't touch a request API (e.g. an uncached DB read). Without it the data is captured at build time.
 - `'use cache'` functions can't read cookies/headers directly — read them outside and pass values as arguments (they become part of the cache key).
+- The template also sets `partialPrefetching: true`: `<Link>` prefetches only the static shell, never dynamic data. Next.js warns when `cacheComponents` is on and `partialPrefetching` is unset; set it to `false` only when migrating an older Cache Components app.
 - Next.js reports "Uncached data was accessed outside of <Suspense>" at build time — fix by adding a Suspense boundary or `'use cache'`, not by disabling the feature.
 
 ## Mutations: Server Actions

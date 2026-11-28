@@ -12,7 +12,7 @@ These versions were verified together in November 2026 on fresh scaffolds of all
 | React Compiler          | `babel-plugin-react-compiler` 1.0       | Vite/Start: `@rolldown/plugin-babel` + `reactCompilerPreset()`. Next: `reactCompiler: true` |
 | TanStack Router / Start | 1.170 / 1.169                           | `@tanstack/react-router-ssr-query` for SSR + Query                                          |
 | Nitro                   | 3                                       | TanStack Start production server → `.output/server/index.mjs`                               |
-| Next.js                 | 16.4                                    | `cacheComponents`, `typedRoutes`, `reactCompiler`                                           |
+| Next.js                 | 16.4                                    | `cacheComponents` + `partialPrefetching`, `typedRoutes`, `reactCompiler`                    |
 | TanStack Query          | 5.108                                   |                                                                                             |
 | Zod                     | 4.6                                     |                                                                                             |
 | Tailwind CSS            | 4.3                                     | `@tailwindcss/vite`; Next uses `@tailwindcss/postcss`                                       |
