@@ -58,6 +58,7 @@ Copy from `assets/templates/workspace/` (replace `__SCOPE__` with the npm scope,
 - `.vite-hooks/commit-msg`, `commitlint.config.js`
 - `.github/workflows/ci.yml` — replace `__SETUP_VP_VERSION__` with the newest exact tag from https://github.com/voidzero-dev/setup-vp/releases (`git ls-remote --tags https://github.com/voidzero-dev/setup-vp`)
 - `renovate.json`, `.node-version`
+- `AGENTS.md`, `CLAUDE.md` — commands and git workflow (replace `__WORKSPACE__`, `__APP__`, `__SCOPE__`); then `git config pull.rebase true && git config rebase.autoStash true`
 
 Root `package.json` scripts:
 

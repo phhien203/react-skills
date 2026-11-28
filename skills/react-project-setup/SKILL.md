@@ -19,6 +19,7 @@ Every project is a pnpm workspace from day one, even with a single app. That cos
 ├── vite.config.ts            workspace-wide fmt, lint, staged, run (no script caching)
 ├── pnpm-workspace.yaml       packages + strict catalog of exact versions
 ├── tsconfig.base.json        strict TS shared by every package
+├── AGENTS.md · CLAUDE.md     commands + git workflow (rebase, --force-with-lease)
 ├── commitlint.config.js · renovate.json · .node-version
 ```
 
@@ -116,6 +117,8 @@ To enforce a new convention, add a rule (or a rule in `lint/react-style.js`) wit
 Playwright e2e runs against a production build. See `react-testing` for how to write each kind.
 
 **Git hooks.** Vite+ ships them, so there's no Husky or lint-staged. `.vite-hooks/pre-commit` runs `vp staged` (`vp check --fix` on staged files), and `.vite-hooks/commit-msg` runs commitlint with Conventional Commits. `prepare: vp config` installs the hooks. To bypass in an emergency: `VP_GIT_HOOKS=0 git commit …`.
+
+**Git workflow.** History stays linear. The generated `AGENTS.md` (imported by `CLAUDE.md`) tells agents to rebase instead of merge and to push rewritten branches only with `git push --force-with-lease`, never `--force`. The script also sets `pull.rebase` and `rebase.autoStash` in the repo's local git config.
 
 **CI** (`.github/workflows/ci.yml`). `voidzero-dev/setup-vp` is pinned to an exact release. It installs Node from `.node-version`, the pinned pnpm, and dependencies, with caching. Then: `vp check`, `vp run -r test`, `vp run -r build`, install Playwright browsers, `vp run -r e2e`, and upload the report. Steps are ordered so the fastest failures come first. **Renovate** keeps the exact pins current: patch and dev-dependency updates auto-merge, and React, TanStack, and Vite+ updates are grouped.
 

@@ -216,6 +216,12 @@ rootPkg.scripts = {
 rootPkg.engines = { node: '>=24.11.0' }
 writeFileSync(rootPkgPath, `${JSON.stringify(rootPkg, null, 2)}\n`)
 
+// Rebase by default (see AGENTS.md): `git pull` rebases instead of merging.
+if (existsSync(join(targetDir, '.git'))) {
+  run('git', ['config', 'pull.rebase', 'true'])
+  run('git', ['config', 'rebase.autoStash', 'true'])
+}
+
 // 5. App template.
 const appDir = join(targetDir, 'apps', appName)
 mkdirSync(appDir, { recursive: true })
