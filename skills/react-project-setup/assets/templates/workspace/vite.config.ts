@@ -301,6 +301,10 @@ export default defineConfig({
   },
 
   run: {
-    cache: true,
+    // package.json scripts are never cached: a cached long-running script
+    // (dev, start) replays its old log and exits without starting a server.
+    // To cache something, define it in an app's `run.tasks` (cached unless
+    // `cache: false`) or pass `--cache` for one run.
+    cache: { scripts: false },
   },
 })

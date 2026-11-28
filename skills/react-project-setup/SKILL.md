@@ -16,7 +16,7 @@ Every project is a pnpm workspace from day one, even with a single app. That cos
 ├── lint/react-style.js       Oxlint JS plugin for house rules
 ├── .vite-hooks/              pre-commit (`vp staged`), commit-msg (commitlint)
 ├── .github/workflows/ci.yml  setup-vp → vp check → test → build → e2e
-├── vite.config.ts            workspace-wide fmt, lint, staged, run cache
+├── vite.config.ts            workspace-wide fmt, lint, staged, run (no script caching)
 ├── pnpm-workspace.yaml       packages + strict catalog of exact versions
 ├── tsconfig.base.json        strict TS shared by every package
 ├── commitlint.config.js · renovate.json · .node-version
@@ -76,7 +76,7 @@ Vitest add-ons (`@vitest/browser-playwright`, coverage providers) must match the
 - The root `vite.config.ts` owns `fmt`, `lint`, `staged`, and `run` for the whole workspace. Packages never get their own lint or format config. Use `lint.overrides` with globs in the root config instead.
 - An app's `vite.config.ts` owns `plugins`, `resolve`, `build`, and the `test` block. Don't add `vitest.config.ts`, `.oxlintrc.json`, `.prettierrc`, or ESLint configs.
 - Import `defineConfig` from `vite-plus` and test APIs from `vite-plus/test` (browser APIs from `vite-plus/test/browser*`). The `vite-plus/prefer-vite-plus-imports` lint rule enforces this.
-- `vp dev | build | test | check | lint | fmt` are built-in commands. `vp run <script>` runs a package script or task, with caching. Use `vp run -r <script>` to run it in every package, `vp run --filter @acme/web <script>` for one package, and `vp -C apps/web <builtin>` to run a built-in inside a package. Next.js keeps `next dev` / `next build` as scripts.
+- `vp dev | build | test | check | lint | fmt` are built-in commands. `vp run <script>` runs a package script or task. Scripts are not cached (`run.cache: { scripts: false }`), because a cached long-running script like `next dev` replays its old log and exits without starting a server. Define a `run.tasks` entry to cache something. Use `vp run -r <script>` to run it in every package, `vp run --filter @acme/web <script>` for one package, and `vp -C apps/web <builtin>` to run a built-in inside a package. Next.js keeps `next dev` / `next build` as scripts.
 
 | Task                       | Command                                                              |
 | -------------------------- | -------------------------------------------------------------------- |

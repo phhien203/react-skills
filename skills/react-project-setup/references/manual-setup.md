@@ -52,7 +52,7 @@ Remove `- tools/*`, and the generated `@types/node` and `typescript` ranges; the
 
 Copy from `assets/templates/workspace/` (replace `__SCOPE__` with the npm scope, e.g. `@acme`):
 
-- `vite.config.ts` — fmt (80 cols, single quotes, no semicolons, trailing commas, `sortImports`), lint (plugins, JS plugins, house rules, boundary overrides), staged, run cache. For Next.js apps add `'nextjs'` to `lint.plugins`.
+- `vite.config.ts` — fmt (80 cols, single quotes, no semicolons, trailing commas, `sortImports`), lint (plugins, JS plugins, house rules, boundary overrides), staged, run (no script caching). For Next.js apps add `'nextjs'` to `lint.plugins`.
 - `tsconfig.base.json`, `tsconfig.json`
 - `lint/react-style.js` (from `assets/lint/`) — namespace-import, no-exported-context, no-legacy-apis, max-props
 - `.vite-hooks/commit-msg`, `commitlint.config.js`
