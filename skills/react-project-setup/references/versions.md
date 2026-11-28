@@ -26,6 +26,7 @@ These versions were verified together in November 2026 on fresh scaffolds of all
 1. Upgrade `vite-plus` first: `pnpm add -D vite-plus --filter <every package that uses it>`. Then set the catalog's `vite` alias to the `vite` value from `pnpm view vite-plus@<new> dependencies`.
 2. Match the Vitest add-ons to the bundled Vitest version: `pnpm add -D @vitest/browser-playwright@$(pnpm view vite-plus@<new> dependencies.vitest) --filter …`.
 3. If the release notes ask for it, run `vp migrate`.
-4. Run `vp run ready`, then `vp run -r e2e`.
+4. Run `vp run -r e2e:install`. A Playwright upgrade needs a matching Chromium build, and the browser-mode tests in `ready` use it too.
+5. Run `vp run ready`, then `vp run -r e2e`.
 
 Renovate groups these packages (`vite-plus`, React, TanStack) so they update together.
