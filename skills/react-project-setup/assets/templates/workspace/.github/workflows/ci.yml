@@ -21,9 +21,10 @@ jobs:
           cache: true
       # format + lint + type-check in one pass, fastest failure first
       - run: vp check
+      # Browser-mode unit tests need Chromium too, so install it before them.
+      - run: vp run -r e2e:install
       - run: vp run -r test
       - run: vp run -r build
-      - run: vp run -r e2e:install
       - run: vp run -r e2e
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
